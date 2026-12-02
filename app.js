@@ -823,9 +823,12 @@ const saveP = () => localStorage.setItem('fl_push', JSON.stringify(P));
 async function pushSync(force, test) {
   if (!P.on || !pushOK() || Notification.permission !== 'granted') return; const reg = await navigator.serviceWorker.ready; let sub = await reg.pushManager.getSubscription();
   if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: u8(VAPID) });
-  const s = sub.toJSON(); const sig = JSON.stringify([s.endpoint, P.th, P.esc]); if (!force && sig === P.sig && Date.now() - P.synced < 86400000) return;
+  const s = sub.toJSON(); const sig = JSON.stringify([s.endpoint, P.th, P.esc]); if (!force && sig === P.sig && Date.now() - P.synced < 6 * 3600000) return;
   await post({ id: DEV, sub: { endpoint: s.endpoint, keys: s.keys }, th: P.th, esc: P.esc, v: 4, test: !!test }); P.sig = sig; P.synced = Date.now(); saveP(); renderOpts();
 }
+// self-heal: permission already granted (e.g. after reinstalling the home-screen app) but alerts never registered
+function pushHeal() { if (pushOK() && Notification.permission === 'granted' && !P.on && !P.off) { P.on = true; saveP(); return pushSync(true, true); } return pushSync(false); }
+async function pushLocalTest() { const reg = await navigator.serviceWorker.ready; await reg.showNotification('🔔 Frontline test', { body: 'This device can show Frontline alerts. A server test push follows within ~15 min.', tag: 'fl-localtest', icon: 'icons/icon-b2-192.png', badge: 'icons/icon-b2-favicon-32.png', data: { url: './' } }); }
 // v12: one-time "Turn on alerts" card in the installed app when notification permission has never been asked
 // (a re-added home-screen icon is a fresh install: its old push subscription is revoked and alerts start off)
 function alertBanner() {
@@ -840,8 +843,8 @@ function alertBanner() {
   b.querySelector('.ab-x').addEventListener('click', close);
 }
 function toast(m) { const t = document.createElement('div'); t.className = 'toast'; t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), 5200); }
-async function pushOn() { if (!pushOK()) { toast('This browser doesn’t support push notifications.'); return; } try { const perm = await Notification.requestPermission(); if (perm !== 'granted') { renderOpts(); return; } P.on = true; saveP(); await pushSync(true, true); toast('Alerts on. A confirmation push arrives with the next refresh (within ~15 min).'); } catch (e) { P.on = false; saveP(); toast('Could not turn on alerts: ' + (e.message || e)); } renderOpts(); }
-async function pushOff() { try { const reg = await navigator.serviceWorker.ready; const sub = await reg.pushManager.getSubscription(); await post({ id: DEV, off: true }); sub && await sub.unsubscribe(); } catch (_) { } P.on = false; P.sig = ''; saveP(); renderOpts(); }
+async function pushOn() { if (!pushOK()) { toast('This browser doesn’t support push notifications.'); return; } try { const perm = await Notification.requestPermission(); if (perm !== 'granted') { renderOpts(); return; } P.on = true; P.off = 0; saveP(); await pushSync(true, true); toast('Alerts on. A confirmation push arrives with the next refresh (within ~15 min).'); } catch (e) { P.on = false; saveP(); toast('Could not turn on alerts: ' + (e.message || e)); } renderOpts(); }
+async function pushOff() { try { const reg = await navigator.serviceWorker.ready; const sub = await reg.pushManager.getSubscription(); await post({ id: DEV, off: true }); sub && await sub.unsubscribe(); } catch (_) { } P.on = false; P.off = 1; P.sig = ''; saveP(); renderOpts(); }
 function sw(id, on, dis) { return `<button class="sw ${on ? 'on' : ''}" data-sw="${id}" role="switch" aria-checked="${on}" ${dis ? 'disabled' : ''}><i></i></button>`; }
 function renderOpts() {
   const el = $('#optsBody'); if (!el || !S.TH) return; const perm = 'Notification' in window ? Notification.permission : 'unsupported';
@@ -852,7 +855,7 @@ function renderOpts() {
    <h3>ALERTS</h3><div class="orow"><span><b>Push alerts</b><small>${note}</small></span>${sw('push', P.on, !pushOK() || perm === 'denied')}</div>
    ${Object.entries(S.TH).map(([id, t]) => `<div class="orow sub ${P.on ? '' : 'dim'}"><span>${esc(t.name)}</span>${sw('th:' + id, P.th.includes(id), !P.on)}</div>`).join('')}
    <div class="orow sub ${P.on ? '' : 'dim'}"><span>Escalation jumps (meter reaches High or Severe)</span>${sw('esc', P.esc, !P.on)}</div>
-   ${P.on ? '<button class="obtn" id="pushTest">Send me a test alert</button>' : ''}
+   ${pushOK() && perm !== 'denied' ? '<button class="obtn" id="pushTest">Send test notification</button>' : ''}
    <h3>MAP LAYERS</h3>
    <div class="orow"><span><b>Military aircraft (live ADS-B)</b><small>Public ADS-B/MLAT from adsb.lol, refreshed ~15 min</small></span>${sw('lay:air', LAY.air)}</div>
    <div class="orow"><span><b>Naval positions (reported)</b><small>From news articles, with date and source. Placed at the named sea area, not live tracking</small></span>${sw('lay:naval', LAY.naval)}</div>
@@ -862,7 +865,7 @@ function renderOpts() {
   renderLayerInfo();
 }
 $('#opts').addEventListener('click', async e => {
-  if (e.target.id === 'pushTest') { try { await pushSync(true, true); toast('Test requested. It arrives with the next refresh (within ~15 min).'); } catch (err) { toast('Failed: ' + err.message); } return; }
+  if (e.target.id === 'pushTest') { try { if (!P.on) { await pushOn(); if (!P.on) return; } await pushLocalTest(); await pushSync(true, true); toast('Local test shown. A real push from the server arrives with the next refresh (within ~15 min).'); } catch (err) { toast('Test failed: ' + (err.message || err)); } return; }
   const b = e.target.closest('[data-sw]'); if (!b || b.disabled) return; const k = b.dataset.sw;
   if (k === 'push') { P.on ? await pushOff() : await pushOn(); return; }
   if (k.startsWith('th:')) { const id = k.slice(3); P.th = P.th.includes(id) ? P.th.filter(x => x !== id) : [...P.th, id]; saveP(); renderOpts(); pushSync(true).catch(() => { }); return; }
@@ -2433,7 +2436,7 @@ async function init() {
   const h = (location.hash.match(/t=([\w-]+)/) || [])[1];
   await loadTheatre(h || localStorage.getItem('fl_t') || 'us-iran');
   go(DESK.matches ? 1 : 0); if (DESK.matches) { dockI = 0; bs.set(slotX(0)); }
-  applyLayers(); renderOpts(); pushSync(false).catch(() => { }); setTimeout(alertBanner, 5000);
+  applyLayers(); renderOpts(); pushHeal().catch(() => { }); setTimeout(alertBanner, 5000);
   await Promise.race([pollFast(), new Promise(r => setTimeout(r, 2500))]);
   const hs = decodeURIComponent((location.hash.match(/s=([^&]+)/) || [])[1] || ''); if (hs) { const e = S.events.find(x => x.id === hs); if (e) { history.replaceState(null, '', location.pathname + location.search + '#t=' + S.tid); openStory(e); } }
   const he = (location.hash.match(/e=([\w-]+)/) || [])[1]; if (he) { const e = S.events.find(x => x.id === he); if (e) setTimeout(() => breaking(e, true), 600); }

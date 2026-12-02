@@ -96,8 +96,9 @@ def main():
     def send(did, d, payload, urgent=False):
         nonlocal sent_n
         try:
-            webpush(d['sub'], json.dumps(payload), vapid_private_key=vapid, vapid_claims={'sub': SUB_CLAIM}, ttl=6 * 3600,
-                    headers={'Urgency': 'high' if urgent else 'normal'}, timeout=15)
+            r = webpush(d['sub'], json.dumps(payload), vapid_private_key=vapid, vapid_claims={'sub': SUB_CLAIM}, ttl=6 * 3600,
+                        headers={'Urgency': 'high' if urgent else 'normal'}, timeout=15)
+            print('push: sent', payload.get('tag'), 'HTTP', getattr(r, 'status_code', '?'), file=sys.stderr)
             sent_n += 1; return True
         except WebPushException as e:
             code = getattr(e.response, 'status_code', 0); print('push: send fail', code, file=sys.stderr)
