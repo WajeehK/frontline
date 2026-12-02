@@ -840,7 +840,7 @@ async function pushTestRun(btn) {  // each step reports its own failure so the t
     step = 'local notification'; await stepT(pushLocalTest(reg), 8000);
     step = 'push subscription'; P.on = true; P.off = 0; saveP();
     let sub = await reg.pushManager.getSubscription();
-    if (!sub) { try { sub = await stepT(reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: u8(VAPID) }), 45000); } catch (e1) { throw new Error((e1.name || 'Error') + ': ' + (e1.message || e1)); } }
+    if (!sub) { try { sub = await stepT(reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: u8(VAPID) }), 90000); } catch (e1) { throw new Error((e1.name || 'Error') + ': ' + (e1.message || e1)); } }
     step = 'registering with the alert server'; const s2 = sub.toJSON();
     try { await stepT(post({ id: DEV, sub: { endpoint: s2.endpoint, keys: s2.keys }, th: P.th, esc: P.esc, v: 4, test: true }), 20000); } catch (e2) { throw new Error(e2.message || String(e2)); }
     P.sig = JSON.stringify([s2.endpoint, P.th, P.esc]); P.synced = Date.now(); saveP(); renderOpts();
