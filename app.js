@@ -828,7 +828,27 @@ async function pushSync(force, test) {
 }
 // self-heal: permission already granted (e.g. after reinstalling the home-screen app) but alerts never registered
 function pushHeal() { if (pushOK() && Notification.permission === 'granted' && !P.on && !P.off) { P.on = true; saveP(); return pushSync(true, true); } return pushSync(false); }
-async function pushLocalTest() { const reg = await navigator.serviceWorker.ready; await reg.showNotification('🔔 Frontline test', { body: 'This device can show Frontline alerts. A server test push follows within ~15 min.', tag: 'fl-localtest', icon: 'icons/icon-b2-192.png', badge: 'icons/icon-b2-favicon-32.png', data: { url: './' } }); }
+const stepT = (p, ms, what) => Promise.race([p, new Promise((_, rj) => setTimeout(() => rj(new Error('timed out after ' + ms / 1000 + 's')), ms))]);
+async function pushTestRun(btn) {  // each step reports its own failure so the toast says exactly what broke
+  let step = 'start'; const old = btn.textContent; btn.disabled = true; btn.textContent = 'Testing…';
+  try {
+    step = 'browser support'; if (!pushOK()) throw new Error('this browser has no push support (install the app from Chrome)');
+    step = 'notification permission'; let perm = Notification.permission;
+    if (perm === 'default') perm = await Notification.requestPermission();
+    if (perm !== 'granted') throw new Error(perm === 'denied' ? 'blocked: Chrome → Site settings → Notifications → allow wajeehk.github.io' : 'permission not granted');
+    step = 'service worker'; const reg = await stepT(navigator.serviceWorker.ready, 8000, 'sw');
+    step = 'local notification'; await stepT(pushLocalTest(reg), 8000);
+    step = 'push subscription'; P.on = true; P.off = 0; saveP();
+    let sub = await reg.pushManager.getSubscription();
+    if (!sub) { try { sub = await stepT(reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: u8(VAPID) }), 45000); } catch (e1) { throw new Error((e1.name || 'Error') + ': ' + (e1.message || e1)); } }
+    step = 'registering with the alert server'; const s2 = sub.toJSON();
+    try { await stepT(post({ id: DEV, sub: { endpoint: s2.endpoint, keys: s2.keys }, th: P.th, esc: P.esc, v: 4, test: true }), 20000); } catch (e2) { throw new Error(e2.message || String(e2)); }
+    P.sig = JSON.stringify([s2.endpoint, P.th, P.esc]); P.synced = Date.now(); saveP(); renderOpts();
+    toast('Test shown on this device ✓ and registered ✓. The server push arrives with the next refresh (within ~15 min).');
+  } catch (err) { toast('Test failed at "' + step + '": ' + (err && err.message || err)); }
+  finally { btn.disabled = false; btn.textContent = old; }
+}
+async function pushLocalTest(reg0) { const reg = reg0 || await navigator.serviceWorker.ready; await reg.showNotification('🔔 Frontline test', { body: 'This device can show Frontline alerts. A server test push follows within ~15 min.', tag: 'fl-localtest', icon: 'icons/icon-b2-192.png', badge: 'icons/icon-b2-favicon-32.png', data: { url: './' } }); }
 // v12: one-time "Turn on alerts" card in the installed app when notification permission has never been asked
 // (a re-added home-screen icon is a fresh install: its old push subscription is revoked and alerts start off)
 function alertBanner() {
@@ -865,7 +885,7 @@ function renderOpts() {
   renderLayerInfo();
 }
 $('#opts').addEventListener('click', async e => {
-  if (e.target.id === 'pushTest') { try { if (!P.on) { await pushOn(); if (!P.on) return; } await pushLocalTest(); await pushSync(true, true); toast('Local test shown. A real push from the server arrives with the next refresh (within ~15 min).'); } catch (err) { toast('Test failed: ' + (err.message || err)); } return; }
+  if (e.target.id === 'pushTest') { pushTestRun(e.target); return; }
   const b = e.target.closest('[data-sw]'); if (!b || b.disabled) return; const k = b.dataset.sw;
   if (k === 'push') { P.on ? await pushOff() : await pushOn(); return; }
   if (k.startsWith('th:')) { const id = k.slice(3); P.th = P.th.includes(id) ? P.th.filter(x => x !== id) : [...P.th, id]; saveP(); renderOpts(); pushSync(true).catch(() => { }); return; }
