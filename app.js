@@ -820,7 +820,8 @@ async function post(msg) {
   const r = await fetch(TOPIC, { method: 'POST', body: JSON.stringify({ v: 1, k: b64(k), iv: b64(iv), c: b64(c) }) }); if (!r.ok) throw new Error('relay ' + r.status);
 }
 const saveP = () => localStorage.setItem('fl_push', JSON.stringify(P));
-async function pushSync(force, test) {
+async function pushSync(force, test) { try { await pushSync0(force, test); if (P.err) { delete P.err; saveP(); } } catch (e) { P.err = (e && (e.name ? e.name + ': ' : '') + (e.message || e)) || 'unknown'; P.errAt = Date.now(); saveP(); renderOpts(); throw e; } }
+async function pushSync0(force, test) {
   if (!P.on || !pushOK() || Notification.permission !== 'granted') return; const reg = await navigator.serviceWorker.ready; let sub = await reg.pushManager.getSubscription();
   if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: u8(VAPID) });
   const s = sub.toJSON(); const sig = JSON.stringify([s.endpoint, P.th, P.esc]); if (!force && sig === P.sig && Date.now() - P.synced < 6 * 3600000) return;
@@ -840,10 +841,10 @@ async function pushTestRun(btn) {  // each step reports its own failure so the t
     step = 'local notification'; await stepT(pushLocalTest(reg), 8000);
     step = 'push subscription'; P.on = true; P.off = 0; saveP();
     let sub = await reg.pushManager.getSubscription();
-    if (!sub) { try { sub = await stepT(reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: u8(VAPID) }), 90000); } catch (e1) { throw new Error((e1.name || 'Error') + ': ' + (e1.message || e1)); } }
+    if (!sub) { try { sub = await stepT(reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: u8(VAPID) }), 90000); } catch (e1) { P.err = (e1.name || 'Error') + ': ' + (e1.message || e1); saveP(); throw new Error((e1.name || 'Error') + ': ' + (e1.message || e1)); } }
     step = 'registering with the alert server'; const s2 = sub.toJSON();
     try { await stepT(post({ id: DEV, sub: { endpoint: s2.endpoint, keys: s2.keys }, th: P.th, esc: P.esc, v: 4, test: true }), 20000); } catch (e2) { throw new Error(e2.message || String(e2)); }
-    P.sig = JSON.stringify([s2.endpoint, P.th, P.esc]); P.synced = Date.now(); saveP(); renderOpts();
+    P.sig = JSON.stringify([s2.endpoint, P.th, P.esc]); P.synced = Date.now(); delete P.err; saveP(); renderOpts();
     toast('Test shown on this device ✓ and registered ✓. The server push arrives with the next refresh (within ~15 min).');
   } catch (err) { toast('Test failed at "' + step + '": ' + (err && err.message || err)); }
   finally { btn.disabled = false; btn.textContent = old; }
@@ -868,7 +869,7 @@ async function pushOff() { try { const reg = await navigator.serviceWorker.ready
 function sw(id, on, dis) { return `<button class="sw ${on ? 'on' : ''}" data-sw="${id}" role="switch" aria-checked="${on}" ${dis ? 'disabled' : ''}><i></i></button>`; }
 function renderOpts() {
   const el = $('#optsBody'); if (!el || !S.TH) return; const perm = 'Notification' in window ? Notification.permission : 'unsupported';
-  const note = !pushOK() ? 'Push isn’t supported in this browser.' : perm === 'denied' ? 'Notifications are blocked for this site. Allow them in Chrome’s site settings.' : P.on ? `On. You’ll get major strikes, missile launches and escalation jumps for the conflicts ticked below, even when the app is closed. Max 4 an hour; quiet 00:30–07:30 UK unless severity 5. Delivered within ~15 min of a report.${P.synced ? ' Synced ' + hm(P.synced / 1000) + '.' : ''}` : 'Get notified about major events even when the app is closed.';
+  const note = !pushOK() ? 'Push isn’t supported in this browser.' : perm === 'denied' ? 'Notifications are blocked for this site. Allow them in Chrome’s site settings.' : P.on ? `On. You’ll get major strikes, missile launches and escalation jumps for the conflicts ticked below, even when the app is closed. Max 4 an hour; quiet 00:30–07:30 UK unless severity 5. Delivered within ~15 min of a report.${P.synced ? ' Synced ' + hm(P.synced / 1000) + '.' : ''}${P.err ? ' ⚠ NOT registered with the alert server: ' + P.err + '. Tap Send test notification to retry.' : !P.synced ? ' ⚠ Not registered yet. Tap Send test notification.' : ''}` : 'Get notified about major events even when the app is closed.';
   const GTHEMES = [['realistic', 'Realistic', '#6a8aaa'], ['night', 'Night lights', '#1a2040'], ['tactical', 'Tactical', '#1f6a2a'], ['political', 'Political', '#3a5a9a'], ['relief', 'Terrain / Relief', '#8a7350'], ['thermal', 'Thermal', '#d8602a']];
   const globeLooks = GLOBE.on ? `<h3>GLOBE LOOK</h3><div class="stygrid">${GTHEMES.map(([id, nm, c]) => `<button class="sty${(GLOBE.theme || 'realistic') === id ? ' on' : ''}" data-sw="gthy:${id}"><i style="background:${c}"></i><span>${nm}</span></button>`).join('')}</div>` : '';
   el.innerHTML = `${globeLooks}${GLOBE.on ? '' : `<h3>MAP STYLE</h3><div class="stygrid">${STYLES.map(([id, nm, c]) => `<button class="sty${id === STY ? ' on' : ''}" data-sw="sty:${id}"><i class="sw-${id}" style="background:${c}"></i><span>${nm}</span></button>`).join('')}</div>`}
