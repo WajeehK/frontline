@@ -76,4 +76,12 @@ G = [
  (["venezuela"],7.5,-66.0,"country"),(["guyana"],5.0,-58.8,"country"),(["essequibo"],6.3,-59.8,"area"),(["georgetown"],6.8,-58.16,"place"),(["caracas"],10.49,-66.88,"place"),(["maracaibo"],10.65,-71.64,"place"),
  (["puerto cabello"],10.47,-68.01,"place"),(["la orchila"],11.8,-66.18,"place"),(["ciudad guayana"],8.35,-62.65,"place"),(["stabroek"],8.0,-57.0,"place"),(["caribbean","caribbean sea"],14.0,-67.0,"sea"),
  (["trinidad","trinidad and tobago"],10.5,-61.3,"place"),(["puerto rico"],18.4,-66.1,"place"),(["colombia"],4.5,-72.5,"country"),
+ # --- US / Cuba
+ (["havana","la habana"],23.114,-82.367,"metro"),(["santiago de cuba"],20.02,-75.829,"place"),(["guantanamo","guantánamo","gitmo","guantanamo bay"],19.90,-75.15,"place"),
+ (["mariel"],22.994,-82.754,"place"),(["cienfuegos"],22.146,-80.454,"place"),(["holguin","holguín"],20.887,-76.263,"place"),
+ (["camaguey","camagüey"],21.38,-77.917,"place"),(["santa clara"],22.407,-79.953,"place"),(["matanzas"],23.041,-81.577,"place"),
+ (["pinar del rio","pinar del río"],22.417,-83.698,"place"),(["san antonio de los banos","san antonio de los baños"],22.871,-82.509,"place"),
+ (["cuba"],21.6,-79.0,"country"),(["florida straits","straits of florida"],23.8,-80.8,"sea"),(["florida keys","key west"],24.56,-81.78,"place"),
+ (["miami"],25.76,-80.19,"place"),(["homestead"],25.47,-80.48,"place"),(["florida"],26.2,-81.4,"area"),(["bahamas"],24.25,-76.0,"country"),
+ (["haiti","port-au-prince"],18.97,-72.29,"country"),(["jamaica","kingston"],18.11,-77.3,"country"),(["gulf of mexico"],24.8,-84.6,"sea"),
 ]

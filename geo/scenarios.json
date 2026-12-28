@@ -1379,6 +1379,150 @@
      "https://www.reuters.com/article/world/us/north-korea-shells-south-in-fiercest-attack-in-decades-idUSTRE6AM0YS/"
     ]
    ]
+  },
+  {
+   "id": "cu-havana",
+   "tid": "us-cuba",
+   "kind": "airstrikes",
+   "title": "Follow-on US strikes on Cuban military sites",
+   "short": "Strikes on Cuban bases",
+   "claim": "Precedent: on 28 Dec 2026 the US announced a precision strike on military facilities and a naval shipyard at the Port of Havana, saying it targeted Cuban offensive drones and missiles (France 24 / Reuters). This scenario illustrates a wider follow-on wave, not a forecast.",
+   "trigger": "havana|cuba|cuban|guantanamo|diaz-canel|díaz-canel",
+   "weapon": "Strike aircraft (illustrative)",
+   "origin": {
+    "name": "Florida / Key West direction (illustrative)",
+    "lat": 24.58,
+    "lon": -81.69
+   },
+   "targets": [
+    {
+     "name": "Port of Havana / shipyard",
+     "lat": 23.14,
+     "lon": -82.35
+    },
+    {
+     "name": "San Antonio de los Baños Air Base",
+     "lat": 22.871,
+     "lon": -82.509
+    },
+    {
+     "name": "Mariel port",
+     "lat": 22.994,
+     "lon": -82.754
+    }
+   ],
+   "cities": [
+    [
+     "Havana",
+     23.114,
+     -82.367
+    ],
+    [
+     "Mariel",
+     22.994,
+     -82.754
+    ],
+    [
+     "San Antonio de los Baños",
+     22.89,
+     -82.5
+    ]
+   ],
+   "effects": [
+    [
+     "Escalation",
+     "up",
+     "A wider strike campaign would raise the risk of Cuban retaliation and a regional crisis."
+    ],
+    [
+     "Shipping",
+     "down",
+     "Traffic through the Florida Straits and Cuban ports would likely halt or reroute."
+    ]
+   ],
+   "ladder": [
+    "US pressure campaign",
+    "Precision strike on Havana",
+    "Follow-on strikes on bases",
+    "Cuban retaliation or talks"
+   ],
+   "sources": [
+    [
+     "France 24: Trump announces US precision strike on the Port of Havana",
+     "https://www.france24.com/en/americas/20261228-chance-to-free-cuba-trump-announces-us-precision-strike-on-the-port-of-havana"
+    ],
+    [
+     "CBS News: US ramps up military activity near Cuba",
+     "https://www.cbsnews.com/news/united-states-cuba-military-activity-havana/"
+    ]
+   ]
+  },
+  {
+   "id": "cu-gitmo",
+   "tid": "us-cuba",
+   "kind": "barrage",
+   "title": "Cuban strike on Guantanamo Bay",
+   "short": "Strike on Guantanamo",
+   "claim": "Hypothetical: Cuban forces fire on the US naval station at Guantanamo Bay after US strikes on the island. Public reporting in Dec 2026 described a US troop buildup at the base and Cuban flight restrictions nearby; this is not a report of an attack.",
+   "trigger": "guantanamo|gitmo|cuba|cuban",
+   "weapon": "Missiles / rockets (illustrative)",
+   "origin": {
+    "name": "Eastern Cuba (illustrative)",
+    "lat": 20.15,
+    "lon": -75.4
+   },
+   "targets": [
+    {
+     "name": "Guantanamo Bay Naval Station",
+     "lat": 19.902,
+     "lon": -75.096
+    }
+   ],
+   "cities": [
+    [
+     "Guantánamo",
+     20.14,
+     -75.21
+    ],
+    [
+     "Santiago de Cuba",
+     20.02,
+     -75.829
+    ],
+    [
+     "Caimanera",
+     19.99,
+     -75.16
+    ]
+   ],
+   "effects": [
+    [
+     "Escalation",
+     "up",
+     "An attack on a US base would likely trigger a large US military response."
+    ],
+    [
+     "Diplomacy",
+     "down",
+     "Remaining US–Cuba talks would collapse."
+    ]
+   ],
+   "ladder": [
+    "US strikes on Cuba",
+    "Cuban fire on Guantanamo",
+    "US retaliation",
+    "Wider conflict"
+   ],
+   "sources": [
+    [
+     "ABC News: Marines to be sent to Guantanamo Bay for training exercises",
+     "https://abcnews.com/Politics/marines-guantanamo-bay-training-exercises/story?id=139103652"
+    ],
+    [
+     "CBS News: US ramps up military activity near Cuba",
+     "https://www.cbsnews.com/news/united-states-cuba-military-activity-havana/"
+    ]
+   ]
   }
  ]
 }

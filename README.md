@@ -21,7 +21,7 @@
 
 ## Features
 
-- **Seven theatres plus a globe** — US vs Iran, Israel · Gaza · Lebanon, Russia vs Ukraine, Yemen · Red Sea, plus quieter “tension” theatres for Pakistan · India, China · Taiwan and North · South Korea. A globe view shows all conflicts together (drag to spin, pinch to zoom).
+- **Eight theatres plus a globe** — US vs Iran, Israel · Gaza · Lebanon, Russia vs Ukraine, Yemen · Red Sea, US vs Cuba, plus quieter “tension” theatres for Pakistan · India, China · Taiwan and North · South Korea. A globe view shows all conflicts together (drag to spin, pinch to zoom).
 - **Events from real reports** — every feed item links to its source. Animations on the map are symbolic of reported events, not real-time positions of forces.
 - **No AI** — fixed keyword rules classify type, severity and the acting side; a hand-built gazetteer geocodes locations. Reports of the same incident are grouped across outlets.
 - **Live HUD** — 24-hour escalation, a 7-day “front line” pressure bar, and coverage sentiment (based on reported wording, with an in-app explanation). A markets strip shows delayed Yahoo Finance quotes (oil, gold, the dollar and selected defence names).
@@ -46,7 +46,7 @@ The frontend (`index.html`, `app.js`, `style.css`) is a static three.js app. The
 
 ## Data sources
 
-Public RSS and sitemaps, including (among others) Al Jazeera, BBC News, The Guardian, New York Times, France 24, NPR, CBS News, PBS NewsHour, DW, Sky News, Middle East Eye, Times of Israel, Jerusalem Post, Kyiv Independent, Ukrinform, Ukrainska Pravda, The National, Defense News, The War Zone, USNI News, SCMP, Taipei Times, Focus Taiwan (CNA), NK News, Korea Herald, Yonhap, Dawn, The Hindu, Hindustan Times, Times of India, and official Iranian state outlets (Press TV, Mehr News) when they publish relevant items. GDELT DOC 2.0 is used when available. Each card links back to the outlet.
+Public RSS and sitemaps, including (among others) Al Jazeera, BBC News, The Guardian, New York Times, France 24, NPR, CBS News, PBS NewsHour, DW, Sky News, Middle East Eye, Times of Israel, Jerusalem Post, Kyiv Independent, Ukrinform, Ukrainska Pravda, The National, Defense News, The War Zone, USNI News, SCMP, Taipei Times, Focus Taiwan (CNA), NK News, Korea Herald, Yonhap, Dawn, The Hindu, Hindustan Times, Times of India, official Iranian state outlets (Press TV, Mehr News) and Cuban state outlet Prensa Latina when they publish relevant items. GDELT DOC 2.0 is used when available. Each card links back to the outlet.
 
 Aircraft positions come from adsb.lol’s public military ADS-B/MLAT feed, filtered to theatre bounding boxes. Market figures come from Yahoo Finance (delayed quotes).
 

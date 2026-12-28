@@ -1452,7 +1452,9 @@ const RET = {
   'tw-blockade': { who: 'US / allied navies', mode: 'fleet', from: [21.5, 127.2], to: [[23.2, 123.8, 'Escort group east of Taiwan']] },
   'tw-salvo': { who: 'Taiwan', mode: 'missiles', from: [24.0, 120.9], to: [[26.5, 118.5, 'Coastal launch sites'], [25.45, 119.4, 'Fujian coast']], n: 6 },
   'kr-test': { who: 'South Korea / US', mode: 'flyover', from: [35.6, 129.4], to: [[38.0, 127.4, 'Show-of-force flight near the DMZ']] },
-  'kr-yeonpyeong': { who: 'South Korea', mode: 'jets', from: [37.1, 126.9], to: [[37.85, 125.6, 'Coastal artillery positions']] } };
+  'kr-yeonpyeong': { who: 'South Korea', mode: 'jets', from: [37.1, 126.9], to: [[37.85, 125.6, 'Coastal artillery positions']] },
+  'cu-havana': { who: 'Cuba', mode: 'missiles', from: [22.9, -82.4], to: [[24.576, -81.689, 'NAS Key West'], [25.489, -80.384, 'Homestead ARB']], n: 6, intercept: true },
+  'cu-gitmo': { who: 'US forces', mode: 'jets', from: [19.95, -75.1], to: [[20.15, -75.4, 'Launch sites (illustrative)'], [20.02, -75.83, 'Santiago area']] } };
 function retaliate(sc) { const R = RET[sc.id]; if (!R || !SC.on) return 0; const o = scClamp(R.from[0], R.from[1]); const tps = R.to.map(t => scClamp(t[0], t[1]));
   document.body.classList.add('ret'); $('#cineTag').textContent = 'HYPOTHETICAL · RETALIATION BRANCH'; caption(`${esc(R.who)} retaliates · hypothetical branch, not a forecast`);
   R.to.forEach((t, i) => { const L = addLabel(`<b>SIM</b> ${esc(t[2])}`, 'scT ret', tps[i].clone().setY(tps[i].y + .3), 9, { ay: 1, force: true }); SC.labs.push(L); });
@@ -2208,8 +2210,8 @@ function plotGlobeHotspots() {
       const heat = new THREE.Mesh(new THREE.SphereGeometry(.12 + (info.esc24 || 0) / 400, 16, 12), new THREE.MeshBasicMaterial({ color: hotCol, transparent: true, opacity: thermal ? .45 : .12, depthWrite: false, blending: THREE.AdditiveBlending }));
       heat.position.copy(p); heat.userData = { tid: id, kind: 'hot' }; GLOBE.root.add(heat); GLOBE.hot.push(heat);
     }
-    const gname = { 'us-iran': 'US–Iran', 'israel-gaza-lebanon': 'Israel–Gaza', 'russia-ukraine': 'Russia–Ukraine', 'yemen-red-sea': 'Yemen', 'pakistan-india': 'Pakistan–India', 'china-taiwan': 'China–Taiwan', 'koreas': 'Koreas' }[id] || th.name;
-    const off = { 'israel-gaza-lebanon': [10, -18], 'yemen-red-sea': [-10, -4], 'us-iran': [1, 8], 'pakistan-india': [-12, 4], 'russia-ukraine': [6, -4] }[id] || [0, 0];
+    const gname = { 'us-iran': 'US–Iran', 'israel-gaza-lebanon': 'Israel–Gaza', 'russia-ukraine': 'Russia–Ukraine', 'yemen-red-sea': 'Yemen', 'pakistan-india': 'Pakistan–India', 'china-taiwan': 'China–Taiwan', 'koreas': 'Koreas', 'us-cuba': 'US–Cuba' }[id] || th.name;
+    const off = { 'israel-gaza-lebanon': [10, -18], 'yemen-red-sea': [-10, -4], 'us-iran': [1, 8], 'pakistan-india': [-12, 4], 'russia-ukraine': [6, -4], 'us-cuba': [3, -6] }[id] || [0, 0];
     addLabel(`<b>${esc(gname)}</b>`, 'gl', llVec(th.focus[0] + off[0], th.focus[1] + off[1], 1.16), 12, { ay: 1, globe: true, force: true, maxD: 16, leader: true, anchor: p.clone() });
   }
   const now = Date.now() / 1000;
