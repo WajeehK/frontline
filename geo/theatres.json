@@ -1317,5 +1317,172 @@
    38.5,
    127.0
   ]
+ },
+ "us-cuba": {
+  "name": "US vs Cuba",
+  "bbox": [
+   -85.8,
+   19.4,
+   -73.8,
+   26.8
+  ],
+  "zoom": 7,
+  "grid": 340,
+  "sides": [
+   {
+    "id": "A",
+    "name": "United States",
+    "short": "US",
+    "color": "#4da3ff"
+   },
+   {
+    "id": "B",
+    "name": "Cuba",
+    "short": "CUBA",
+    "color": "#ff4b3e"
+   }
+  ],
+  "assets": [
+   [
+    "A",
+    "Guantanamo Bay Naval Station",
+    "naval",
+    19.902,
+    -75.096
+   ],
+   [
+    "A",
+    "NAS Key West",
+    "air",
+    24.576,
+    -81.689
+   ],
+   [
+    "A",
+    "Homestead ARB",
+    "air",
+    25.489,
+    -80.384
+   ],
+   [
+    "A",
+    "SOUTHCOM HQ, Doral",
+    "base",
+    25.807,
+    -80.338
+   ],
+   [
+    "B",
+    "Havana",
+    "capital",
+    23.114,
+    -82.367
+   ],
+   [
+    "B",
+    "Port of Havana",
+    "naval",
+    23.14,
+    -82.35
+   ],
+   [
+    "B",
+    "Mariel port",
+    "naval",
+    22.994,
+    -82.754
+   ],
+   [
+    "B",
+    "San Antonio de los Baños Air Base",
+    "air",
+    22.871,
+    -82.509
+   ],
+   [
+    "B",
+    "Cienfuegos",
+    "naval",
+    22.146,
+    -80.454
+   ],
+   [
+    "B",
+    "Holguín air base",
+    "air",
+    20.785,
+    -76.315
+   ],
+   [
+    "B",
+    "Santiago de Cuba",
+    "city",
+    20.02,
+    -75.829
+   ]
+  ],
+  "labels": [
+   [
+    "CUBA",
+    21.6,
+    -79.0
+   ],
+   [
+    "FLORIDA",
+    26.2,
+    -81.4
+   ],
+   [
+    "BAHAMAS",
+    24.2,
+    -76.0
+   ],
+   [
+    "HAITI",
+    19.7,
+    -74.1
+   ],
+   [
+    "Florida Straits",
+    24.0,
+    -80.8
+   ],
+   [
+    "Gulf of Mexico",
+    24.8,
+    -84.6
+   ],
+   [
+    "Caribbean Sea",
+    19.8,
+    -80.5
+   ]
+  ],
+  "keywords": {
+   "must": [
+    "cuba",
+    "cuban",
+    "cubans",
+    "havana",
+    "guantanamo",
+    "guantánamo",
+    "gitmo",
+    "diaz-canel",
+    "díaz-canel",
+    "diaz canel",
+    "mariel",
+    "cienfuegos",
+    "santiago de cuba",
+    "holguin",
+    "holguín",
+    "florida straits",
+    "straits of florida"
+   ]
+  },
+  "focus": [
+   22.8,
+   -80.5
+  ],
+  "kind": "conflict"
  }
 }

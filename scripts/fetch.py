@@ -19,7 +19,9 @@ FEEDS = [
  ("BBC News","https://feeds.bbci.co.uk/news/world/middle_east/rss.xml"),
  ("BBC News","https://feeds.bbci.co.uk/news/world/europe/rss.xml"),
  ("BBC News","https://feeds.bbci.co.uk/news/world/asia/rss.xml"),
+ ("BBC News","https://feeds.bbci.co.uk/news/world/latin_america/rss.xml"),
  ("BBC News","https://feeds.bbci.co.uk/news/world/rss.xml"),
+ ("BBC News","https://feeds.bbci.co.uk/news/topics/c40rjmqdqnlt/rss.xml"),
  ("The Guardian","https://www.theguardian.com/world/iran/rss"),
  ("The Guardian","https://www.theguardian.com/world/middleeast/rss"),
  ("The Guardian","https://www.theguardian.com/world/israel/rss"),
@@ -33,7 +35,9 @@ FEEDS = [
  ("New York Times","https://rss.nytimes.com/services/xml/rss/nyt/MiddleEast.xml"),
  ("New York Times","https://rss.nytimes.com/services/xml/rss/nyt/Europe.xml"),
  ("New York Times","https://rss.nytimes.com/services/xml/rss/nyt/World.xml"),
+ ("New York Times","https://rss.nytimes.com/services/xml/rss/nyt/Americas.xml"),
  ("France 24","https://www.france24.com/en/middle-east/rss"),
+ ("France 24","https://www.france24.com/en/americas/rss"),
  ("France 24","https://www.france24.com/en/europe/rss"),
  ("NPR","https://feeds.npr.org/1004/rss.xml"),
  ("CBS News","https://www.cbsnews.com/latest/rss/world"),
@@ -54,6 +58,7 @@ FEEDS = [
  ("Ynet News","https://www.ynetnews.com/Integration/StoryRss3089.xml"),
  ("Mehr News (Iranian state media)","https://en.mehrnews.com/rss"),
  ("Press TV (Iranian state media)","https://www.presstv.ir/rss.xml"),
+ ("Prensa Latina (Cuban state media)","https://www.prensa-latina.cu/feed/"),
  ("Dawn","https://www.dawn.com/feeds/home"),
  ("Express Tribune","https://tribune.com.pk/feed/home"),
  ("The Hindu","https://www.thehindu.com/news/national/feeder/default.rss"),
@@ -70,6 +75,8 @@ FEEDS = [
  ("NK News","https://www.nknews.org/feed/"),
  ("Korea Herald","https://www.koreaherald.com/rss/newsAll"),
  ("The Guardian","https://www.theguardian.com/world/north-korea/rss"),
+ ("The Guardian","https://www.theguardian.com/world/cuba/rss"),
+ ("The Guardian","https://www.theguardian.com/world/americas/rss"),
  ("The Diplomat","https://thediplomat.com/feed/"),
  ("Kyiv Independent","https://kyivindependent.com/news-archive/rss/"),
  ("Ukrinform","https://www.ukrinform.net/rss/block-lastnews"),
@@ -80,7 +87,7 @@ FEEDS = [
  ("The War Zone","https://www.twz.com/feed"),
  ("Military Times","https://www.militarytimes.com/arc/outboundfeeds/rss/?outputType=xml"),
 ]
-GDELT_Q = '(Iran OR Tehran OR IRGC OR Hormuz OR Gaza OR Hezbollah OR Hamas OR Ukraine OR Kyiv OR Houthi OR Houthis OR "Red Sea") (strike OR missile OR drone OR attack OR ceasefire OR talks OR killed OR intercepted)'
+GDELT_Q = '(Iran OR Tehran OR IRGC OR Hormuz OR Gaza OR Hezbollah OR Hamas OR Ukraine OR Kyiv OR Houthi OR Houthis OR "Red Sea" OR Cuba OR Havana OR Guantanamo) (strike OR missile OR drone OR attack OR ceasefire OR talks OR killed OR intercepted)'
 # ---------------- classification rules (fixed; documented in the app's About tab)
 TYPES = [  # (type, base severity, regex) - first match wins
  ("missile", 3, r"\b(missiles?|ballistic|cruise missile|rockets?|barrage|hypersonic|icbm|interceptors?|iron dome|air defen[cs]es?|iskanders?|kinzhals?)\b"),
@@ -120,6 +127,8 @@ SIDE_ALIASES = {
  "pakistan-india": {"A": [r"\bindia(n|ns)?\b", r"\bnew delhi\b", r"\bmodi\b", r"\bIAF\b"], "B": [r"\bpakistan(i|is)?\b", r"\bislamabad\b", r"\brawalpindi\b", r"\bPAF\b", r"\bISI\b"]},
  "china-taiwan": {"A": [r"\btaiwan(ese)?\b", r"\btaipei\b", r"\bROC\b", r"\bjapan(ese)?\b", r"\bUS\b", r"\bU\.S\.", r"\bphilippines?\b"], "B": [r"\bchin(a|ese)\b", r"\bbeijing\b", r"\bPLA\b", r"\bPRC\b", r"\bxi\b"]},
  "koreas": {"A": [r"\bsouth korea(n|ns)?\b", r"\bseoul\b", r"\bROK\b", r"\bUS\b", r"\bU\.S\.", r"\bJCS\b"], "B": [r"\bnorth korea(n|ns)?\b", r"\bpyongyang\b", r"\bDPRK\b", r"\bkim jong un\b", r"\bkim yo jong\b"]},
+ "us-cuba": {"A": [r"\bUS\b", r"\bU\.S\.", r"\bUSA\b", r"\bunited states\b", r"\bamerican?s?\b", r"\btrump\b", r"\bpentagon\b", r"\bhegseth\b", r"\bsouthcom\b", r"\brubio\b", r"\bwashington\b"],
+             "B": [r"\bcuba(n|ns)?\b", r"\bhavana\b", r"\bdiaz-canel\b", r"\bdiaz canel\b", r"\bd[ií]az-canel\b", r"\bminfar\b"]},
  "venezuela-guyana": {"A": [r"\bguyan(a|ese)\b", r"\bUS\b", r"\bU\.S\.", r"\bamerican?s?\b", r"\btrump\b", r"\bpentagon\b", r"\bhegseth\b", r"\bsouthcom\b"], "B": [r"\bvenezuel(a|an|ans)\b", r"\bmaduro\b", r"\bcaracas\b"]},
  "yemen-red-sea": {"A": [r"\bUS\b", r"\bU\.S\.", r"\bamerican?s?\b", r"\bsaudi\w*\b", r"\bisrael(i|is)?\b", r"\bcoalition\b", r"\bUK\b"], "B": [r"\bhouthis?\b", r"\bansar allah\b", r"\byemen(i|is)?\b"]},
 }
@@ -131,6 +140,7 @@ OWNER = {"us-iran": {"B": ["iran"]}, "israel-gaza-lebanon": {"A": ["israel", "te
          "pakistan-india": {"A": ["india", "new delhi", "srinagar", "jammu", "amritsar", "pahalgam", "mumbai", "pathankot", "poonch", "rajouri", "uri", "kupwara", "baramulla", "jammu and kashmir"], "B": ["pakistan", "islamabad", "lahore", "rawalpindi", "karachi", "muzaffarabad", "bahawalpur", "muridke", "sialkot", "kotli", "azad kashmir", "pakistan-administered kashmir", "peshawar", "quetta"]},
          "china-taiwan": {"A": ["taiwan", "taipei", "kaohsiung", "kinmen", "matsu", "penghu", "taichung", "hualien", "keelung", "pratas"], "B": ["china", "beijing", "fujian", "fuzhou", "xiamen", "shanghai", "pingtan"]},
          "koreas": {"A": ["south korea", "seoul", "busan", "incheon", "yeonpyeong", "paju", "camp humphreys", "osan"], "B": ["north korea", "pyongyang", "yongbyon", "punggye-ri", "sohae", "wonsan", "kaesong", "sinpo", "hamhung"]},
+         "us-cuba": {"A": ["guantanamo", "guantánamo", "gitmo", "key west", "miami", "homestead", "florida", "doral"], "B": ["cuba", "havana", "santiago de cuba", "mariel", "cienfuegos", "holguin", "holguín", "camaguey", "camagüey", "santa clara", "matanzas", "pinar del rio", "pinar del río", "san antonio de los banos", "san antonio de los baños"]},
          "venezuela-guyana": {"A": ["guyana", "georgetown", "essequibo", "stabroek"], "B": ["venezuela", "caracas", "maracaibo", "puerto cabello", "la orchila", "ciudad guayana", "sucre", "falcon"]},
          "yemen-red-sea": {"B": ["yemen", "sanaa", "hodeidah", "saada", "ras isa", "marib", "taiz"], "A": ["saudi arabia", "riyadh", "jizan", "eilat", "israel", "medina", "jeddah", "mecca"]}}
 IRAN_PLACES = {"natanz", "fordow", "isfahan", "bushehr", "bandar abbas", "qeshm", "kharg", "shiraz", "tabriz", "mashhad", "kermanshah", "ahvaz", "abadan", "chabahar", "arak", "parchin", "qom", "karaj", "hamadan", "khorramabad", "zahedan", "bandar lengeh", "jask", "kish island", "semnan", "yazd", "kerman", "urmia", "dezful", "south pars", "tehran"}
@@ -362,7 +372,7 @@ def summ(m):
 
 STRIKE_SET = KINETIC | {"blast"}
 def strikeish(e): return not CLAIM_VETO.search(e['title']) and (e['type'] in STRIKE_SET or (e['type'] in ('threat', 'statement') and CLAIM_HIT.search(e['title']) and not SPEECH_VETO.search(e['title'])))
-MERGE_BROAD = {'gaza', 'gaza strip', 'gaza city', 'west bank', 'lebanon', 'south lebanon', 'southern lebanon', 'donbas', 'donetsk', 'kashmir', 'jammu and kashmir', 'azad kashmir', 'yemen', 'iran', 'israel', 'ukraine', 'russia', 'taiwan'}
+MERGE_BROAD = {'gaza', 'gaza strip', 'gaza city', 'west bank', 'lebanon', 'south lebanon', 'southern lebanon', 'donbas', 'donetsk', 'kashmir', 'jammu and kashmir', 'azad kashmir', 'yemen', 'iran', 'israel', 'ukraine', 'russia', 'taiwan', 'cuba', 'havana'}
 MERGE_GENERIC = toks('strike strikes struck attack attacks attacked hit hits killed kill kills killing targeted targets destroys destroyed destroy says claims military forces army troops idf iran iranian israel israeli russia russian ukraine ukrainian us u.s american americans houthi houthis hezbollah hamas pakistan pakistani india indian china chinese taiwan korea korean north south people dead wounded injured report reports reported official officials attacks bombed missile missiles drone drones')
 def cluster(evs):
     """Group reports of the same incident: within 12h, compatible location, and similar headline."""
